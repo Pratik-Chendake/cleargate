@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Node / Web
+node_modules/
+apps/web/dist/
+apps/web/.vite/
+*.tsbuildinfo
+
+# Secrets & Env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ML Weights & Synthetic Outputs
+models/
+*.onnx
+*.safetensors
+*.bin
+fixtures/synthetic/generated/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

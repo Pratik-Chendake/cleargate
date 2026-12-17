@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "command": "python -c \"import json,sys,re; d=json.load(sys.stdin); p=d.get('tool_input',{}).get('Path','') or ''; c=(d.get('tool_input',{}).get('Content','') or '') + (d.get('tool_input',{}).get('Replacement','') or ''); sys.exit(2) if (re.search(r'(^|[\\\\/])\\.env($|\\.)', p) and not p.endswith('.env.example')) else None; sys.exit(2) if (p.endswith('.py') and re.search(r'^\\s*(import|from)\\s+(fitz|pymupdf|litellm|llm_guard)\\b', c, re.M)) else None\""
+      }
+    ]
+  }
+}

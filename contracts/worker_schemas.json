@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DocWorkerContracts",
+  "description": "Frozen IPC/JSON contracts for the zero-egress doc-worker pipeline. Zero raw PII persists into DB or logs.",
+  "$defs": {
+    "BBoxNormalized": {
+      "type": "object",
+      "required": ["x0", "y0", "x1", "y1"],
+      "properties": {
+        "x0": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "y0": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "x1": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "y1": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      },
+      "additionalProperties": false
+    },
+    "TextSpan": {
+      "type": "object",
+      "required": ["page_number", "text", "char_start", "char_end", "bbox", "source", "confidence"],
+      "properties": {
+        "page_number": { "type": "integer", "minimum": 1 },
+        "text": { "type": "string" },
+        "char_start": { "type": "integer", "minimum": 0 },
+        "char_end": { "type": "integer", "minimum": 0 },
+        "bbox": { "$ref": "#/$defs/BBoxNormalized" },
+        "source": { "type": "string", "enum": ["native_pdf", "ocr_tesseract", "ocr_rapidocr", "docx_body", "docx_revision", "docx_comment", "docx_header_footer", "xlsx_cell", "xlsx_hidden_sheet", "xlsx_comment", "txt"] },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      },
+      "additionalProperties": false
+    },
+    "NormalizedDocument": {
+      "type": "object",
+      "required": ["document_id", "mime_type", "page_count", "full_text", "spans", "hidden_layers_found"],
+      "properties": {
+        "document_id": { "type": "string" },
+        "mime_type": { "type": "string" },
+        "page_count": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "full_text": { "type": "string" },
+        "spans": { "type": "array", "items": { "$ref": "#/$defs/TextSpan" } },
+        "hidden_layers_found": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DetectedEntityCandidate": {
+      "type": "object",
+      "required": ["entity_type", "detector_source", "confidence", "page_number", "char_start", "char_end", "bbox", "masked_preview", "value_hmac", "recommended_action", "requires_human_attention"],
+      "properties": {
+        "entity_type": { "type": "string" },
+        "detector_source": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "page_number": { "type": "integer", "minimum": 1 },
+        "char_start": { "type": "integer", "minimum": 0 },
+        "char_end": { "type": "integer", "minimum": 0 },
+        "bbox": { "$ref": "#/$defs/BBoxNormalized" },
+        "masked_preview": { "type": "string" },
+        "value_hmac": { "type": "string" },
+        "recommended_action": { "type": "string", "enum": ["REDACT", "MASK_LAST4", "PSEUDONYMIZE", "IGNORE"] },
+        "requires_human_attention": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "RedactionDecision": {
+      "type": "object",
+      "required": ["page_number", "bbox", "entity_type", "action", "is_manual_box"],
+      "properties": {
+        "entity_id": { "type": ["string", "null"] },
+        "page_number": { "type": "integer", "minimum": 1 },
+        "bbox": { "$ref": "#/$defs/BBoxNormalized" },
+        "entity_type": { "type": "string" },
+        "action": { "type": "string", "enum": ["REDACT", "MASK_LAST4", "PSEUDONYMIZE", "IGNORE"] },
+        "masked_replacement": { "type": ["string", "null"] },
+        "label_text": { "type": ["string", "null"] },
+        "is_manual_box": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "VerificationReport": {
+      "type": "object",
+      "required": ["passed", "residual_matches", "metadata_stripped", "hidden_layers_stripped", "ocr_recheck_passed", "errors"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "residual_matches": { "type": "integer", "minimum": 0 },
+        "metadata_stripped": { "type": "boolean" },
+        "hidden_layers_stripped": { "type": "boolean" },
+        "ocr_recheck_passed": { "type": "boolean" },
+        "errors": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "RedactionOutput": {
+      "type": "object",
+      "required": ["output_path", "output_sha256", "pages_rasterized", "entity_counts", "verification"],
+      "properties": {
+        "output_path": { "type": "string" },
+        "output_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "pages_rasterized": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+        "entity_counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "verification": { "$ref": "#/$defs/VerificationReport" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

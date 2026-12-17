@@ -1,0 +1,398 @@
+openapi: 3.1.0
+info:
+  title: Privacy Workspace Control Plane API
+  version: 1.0.0
+  description: >
+    Frozen Phase 1 MVP / Phase 0 Dev-Bridge API contract.
+    Enforces /api/v1 path versioning, RFC 9457-inspired error envelopes,
+    keyset cursor pagination, Idempotency-Key on mutating dispatches, and zero raw PII responses.
+servers:
+  - url: /api/v1
+paths:
+  /healthz:
+    get:
+      summary: Liveness probe
+      responses:
+        "200":
+          description: Alive
+  /readyz:
+    get:
+      summary: Readiness probe (Postgres, Object Storage, KMS)
+      responses:
+        "200":
+          description: Ready
+        "503":
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+  /auth/register:
+    post:
+      summary: Register account
+      responses:
+        "201":
+          description: Account created; verification email triggered
+  /auth/verify-email:
+    post:
+      summary: Verify signed email token
+      responses:
+        "200":
+          description: Email verified
+  /auth/login:
+    post:
+      summary: Authenticate email + password + optional TOTP MFA
+      responses:
+        "200":
+          description: Access JWT + HttpOnly refresh cookie
+  /auth/refresh:
+    post:
+      summary: Rotate refresh token family
+      responses:
+        "200":
+          description: Rotated tokens
+        "401":
+          description: Reuse detected / invalid
+  /auth/logout:
+    post:
+      summary: Revoke active session
+      responses:
+        "204":
+          description: Logged out
+  /auth/mfa/enroll:
+    post:
+      summary: Generate TOTP provisioning URI
+      responses:
+        "200":
+          description: TOTP secret URI
+  /auth/mfa/verify:
+    post:
+      summary: Activate TOTP MFA
+      responses:
+        "200":
+          description: MFA activated
+  /orgs:
+    post:
+      summary: Create organization workspace
+      responses:
+        "201":
+          description: Organization created
+  /orgs/current:
+    get:
+      summary: Get active organization workspace
+      responses:
+        "200":
+          description: Organization details
+    patch:
+      summary: Update retention TTLs & compliance defaults
+      responses:
+        "200":
+          description: Updated
+  /orgs/members:
+    get:
+      summary: List workspace members
+      responses:
+        "200":
+          description: Member list
+  /orgs/invitations:
+    post:
+      summary: Invite workspace member
+      responses:
+        "201":
+          description: Invitation issued
+  /documents/uploads:
+    post:
+      summary: Check quota and issue 5m single-PUT pre-signed upload URL
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Pre-signed upload URL issued
+  /documents/{doc_id}/finalize:
+    post:
+      summary: Verify uploaded blob magic-bytes/SHA-256 and enqueue processing job
+      parameters:
+        - name: doc_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "202":
+          description: Queued
+  /documents:
+    get:
+      summary: List documents (keyset cursor pagination)
+      parameters:
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 25
+            maximum: 100
+      responses:
+        "200":
+          description: Paginated documents
+  /documents/{doc_id}:
+    get:
+      summary: Get document metadata and versions
+      parameters:
+        - name: doc_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Document details
+    delete:
+      summary: Execute immediate physical + DB hard delete
+      parameters:
+        - name: doc_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: Purged
+  /documents/{doc_id}/preview-url:
+    get:
+      summary: Issue 5m pre-signed GET URL for canvas rendering
+      parameters:
+        - name: doc_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Pre-signed preview URL
+  /documents/{doc_id}/entities:
+    get:
+      summary: List detected entities (zero raw PII; masked preview + HMAC + normalized bbox)
+      parameters:
+        - name: doc_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+            maximum: 100
+      responses:
+        "200":
+          description: Entity spans
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EntityListResponse"
+  /documents/{doc_id}/entities/{entity_id}:
+    patch:
+      summary: Override entity action (REDACT, MASK_LAST4, PSEUDONYMIZE, IGNORE)
+      parameters:
+        - name: doc_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: entity_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Updated entity decision
+  /documents/{doc_id}/manual-boxes:
+    post:
+      summary: Add manual user-drawn redaction rectangle (normalized 0.0-1.0 coords)
+      parameters:
+        - name: doc_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Manual box created
+  /documents/{doc_id}/manual-boxes/{box_id}:
+    delete:
+      summary: Delete manual box
+      parameters:
+        - name: doc_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: box_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: Deleted
+  /documents/{doc_id}/sanitize:
+    post:
+      summary: Enqueue forensic redaction + fail-closed post-export verification
+      parameters:
+        - name: doc_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SanitizeRequest"
+      responses:
+        "202":
+          description: Sanitization queued
+  /documents/{doc_id}/sanitizations/{op_id}:
+    get:
+      summary: Poll sanitization job, verification status, download URL, and SHA-256 certificate
+      parameters:
+        - name: doc_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: op_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Sanitization operation status
+  /policies:
+    get:
+      summary: List privacy policies
+      responses:
+        "200":
+          description: Policies list
+    post:
+      summary: Create new immutable policy version
+      responses:
+        "201":
+          description: Policy created
+  /audit/events:
+    get:
+      summary: Query zero-PII hash-chained audit events (cursor paginated)
+      responses:
+        "200":
+          description: Audit events
+  /audit/exports:
+    post:
+      summary: Export DPDP compliance audit bundle
+      responses:
+        "201":
+          description: Export ready
+  /billing/subscription:
+    get:
+      summary: Get current plan & entitlements
+      responses:
+        "200":
+          description: Subscription state
+  /billing/usage:
+    get:
+      summary: Get monthly doc/page usage meters
+      responses:
+        "200":
+          description: Usage meters
+components:
+  schemas:
+    NormalizedBBox:
+      type: object
+      required: [x0, y0, x1, y1]
+      properties:
+        x0: { type: number, minimum: 0.0, maximum: 1.0 }
+        y0: { type: number, minimum: 0.0, maximum: 1.0 }
+        x1: { type: number, minimum: 0.0, maximum: 1.0 }
+        y1: { type: number, minimum: 0.0, maximum: 1.0 }
+    EntityItem:
+      type: object
+      required:
+        [id, entity_type, detector_source, confidence, page_number, bbox, masked_preview, recommended_action, requires_human_attention]
+      properties:
+        id: { type: string }
+        entity_type: { type: string }
+        detector_source: { type: string }
+        confidence: { type: number, minimum: 0.0, maximum: 1.0 }
+        page_number: { type: integer, minimum: 1 }
+        bbox: { $ref: "#/components/schemas/NormalizedBBox" }
+        masked_preview: { type: string }
+        recommended_action: { type: string, enum: [REDACT, MASK_LAST4, PSEUDONYMIZE, IGNORE] }
+        user_action_override: { type: ["string", "null"], enum: [REDACT, MASK_LAST4, PSEUDONYMIZE, IGNORE, null] }
+        requires_human_attention: { type: boolean }
+    EntityListResponse:
+      type: object
+      required: [document_id, version_id, doc_category, items, next_cursor]
+      properties:
+        document_id: { type: string }
+        version_id: { type: string }
+        doc_category: { type: string }
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/EntityItem" }
+        next_cursor: { type: ["string", "null"] }
+    SanitizeRequest:
+      type: object
+      required: [policy_id, output_format]
+      properties:
+        policy_id: { type: string }
+        output_format: { type: string, enum: [pdf, docx, xlsx, txt] }
+        paranoid_rasterize_all_pages: { type: boolean, default: false }
+        aadhaar_mode: { type: string, enum: [mask_last4, redact], default: mask_last4 }
+        burn_labels: { type: boolean, default: true }
+        include_certificate: { type: boolean, default: true }
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            request_id: { type: string }
+            details: { type: object, additionalProperties: true }
