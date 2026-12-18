@@ -1,0 +1,76 @@
+"""Tenancy, RBAC, and organization management package."""
+
+from app.tenancy.context import (
+    TenancyError,
+    TenantContext,
+    bind_tenant_guc_async,
+    bind_tenant_guc_sync,
+)
+from app.tenancy.rbac import (
+    PRIVILEGED_MFA_ROLES,
+    ROLE_PERMISSIONS,
+    Permission,
+    Role,
+    can_assign_role,
+    get_permissions_for_role,
+    has_permission,
+    normalize_role,
+)
+from app.tenancy.router import AuthenticatedPrincipal, create_tenancy_router
+from app.tenancy.schemas import (
+    InvitationAcceptRequest,
+    InvitationAcceptResponse,
+    InvitationCreate,
+    InvitationResponse,
+    MemberListResponse,
+    MemberResponse,
+    OrganizationCreate,
+    OrganizationResponse,
+    OrganizationUpdate,
+)
+from app.tenancy.service import (
+    InMemoryInvitationMailer,
+    InMemoryTenancyRepository,
+    InvitationMailer,
+    InvitationRecord,
+    MembershipRecord,
+    OrganizationRecord,
+    TenancyRepository,
+    TenancyService,
+    mask_email_address,
+)
+
+__all__ = [
+    "PRIVILEGED_MFA_ROLES",
+    "ROLE_PERMISSIONS",
+    "AuthenticatedPrincipal",
+    "InMemoryInvitationMailer",
+    "InMemoryTenancyRepository",
+    "InvitationAcceptRequest",
+    "InvitationAcceptResponse",
+    "InvitationCreate",
+    "InvitationMailer",
+    "InvitationRecord",
+    "InvitationResponse",
+    "MemberListResponse",
+    "MemberResponse",
+    "MembershipRecord",
+    "OrganizationCreate",
+    "OrganizationRecord",
+    "OrganizationResponse",
+    "OrganizationUpdate",
+    "Permission",
+    "Role",
+    "TenancyError",
+    "TenancyRepository",
+    "TenancyService",
+    "TenantContext",
+    "bind_tenant_guc_async",
+    "bind_tenant_guc_sync",
+    "can_assign_role",
+    "create_tenancy_router",
+    "get_permissions_for_role",
+    "has_permission",
+    "mask_email_address",
+    "normalize_role",
+]

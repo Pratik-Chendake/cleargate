@@ -1,0 +1,93 @@
+"""OCR & image processing package for doc-worker (zero PyMuPDF, zero raw PII logs)."""
+
+from app.ocr.engine import (
+    EngineUnavailableError,
+    OCREngine,
+    OCRExecutionError,
+    assemble_ocr_page_result,
+    flag_low_confidence_spans,
+)
+from app.ocr.models import (
+    LOW_CONFIDENCE_THRESHOLD,
+    AffineTransform2D,
+    BBoxNormalized,
+    ImageSafetyConfig,
+    OCRConfidenceFlag,
+    OCRDetection,
+    OCRPageResult,
+    PageTriageDecision,
+    PageTriageMetrics,
+    PageTriageResult,
+    PreprocessConfig,
+    TextSpan,
+)
+from app.ocr.pipeline import EnginePreference, OCRPipeline
+from app.ocr.preprocess import (
+    ImageSafetyError,
+    PreprocessedPage,
+    estimate_deskew_angle_deg,
+    load_safe_image,
+    map_quad_to_normalized_bbox,
+    map_rect_to_normalized_bbox,
+    preprocess_page_image,
+)
+from app.ocr.rapidocr_adapter import RapidOCRConfig, RapidOCREngine
+from app.ocr.tesseract_adapter import (
+    TesseractConfig,
+    TesseractSubprocessEngine,
+    parse_tesseract_tsv,
+    parse_tesseract_version,
+)
+from app.ocr.triage import (
+    TriageThresholds,
+    compute_image_area_ratio,
+    compute_text_quality_metrics,
+    render_pdf_page_to_pil,
+    triage_page_metrics,
+    triage_pdf_document,
+    triage_pdf_page_from_pdfplumber,
+    triage_pdf_page_from_pypdfium2,
+)
+
+__all__ = [
+    "LOW_CONFIDENCE_THRESHOLD",
+    "AffineTransform2D",
+    "BBoxNormalized",
+    "EnginePreference",
+    "EngineUnavailableError",
+    "ImageSafetyConfig",
+    "ImageSafetyError",
+    "OCRConfidenceFlag",
+    "OCRDetection",
+    "OCREngine",
+    "OCRExecutionError",
+    "OCRPageResult",
+    "OCRPipeline",
+    "PageTriageDecision",
+    "PageTriageMetrics",
+    "PageTriageResult",
+    "PreprocessConfig",
+    "PreprocessedPage",
+    "RapidOCRConfig",
+    "RapidOCREngine",
+    "TesseractConfig",
+    "TesseractSubprocessEngine",
+    "TextSpan",
+    "TriageThresholds",
+    "assemble_ocr_page_result",
+    "compute_image_area_ratio",
+    "compute_text_quality_metrics",
+    "estimate_deskew_angle_deg",
+    "flag_low_confidence_spans",
+    "load_safe_image",
+    "map_quad_to_normalized_bbox",
+    "map_rect_to_normalized_bbox",
+    "parse_tesseract_tsv",
+    "parse_tesseract_version",
+    "preprocess_page_image",
+    "render_pdf_page_to_pil",
+    "triage_page_metrics",
+    "triage_pdf_document",
+    "triage_pdf_page_from_pdfplumber",
+    "triage_pdf_page_from_pypdfium2",
+]

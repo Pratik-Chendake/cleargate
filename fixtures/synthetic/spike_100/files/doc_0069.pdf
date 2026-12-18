@@ -1,0 +1,85 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Catalog /Pages 4 0 R /Metadata 8 0 R /Names 10 0 R /OpenAction 9 0 R /AA << /WC 9 0 R >> /Outlines 13 0 R /OCProperties << /OCGs [14 0 R] /D << /BaseState /OFF /OFF [14 0 R] >> >> >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [7 0 R] /Count 1 >>
+endobj
+5 0 obj
+<< /Type /Annot /Subtype /Text /Rect [50 660 320 685] /Contents (Hidden note: verify Aadhaar 7062 4313 2820 and mobile +91 90005 10395) /T (AnnotAuthor-PNECW3685G) >>
+endobj
+6 0 obj
+<< /Length 421 >>
+stream
+BT
+/F2 14 Tf 1 0 0 1 50.00 790.00 Tm (BOARD MEMO #0069 \(SYNTHETIC\)) Tj
+/F1 10 Tf 1 0 0 1 50.00 750.00 Tm (Authorized Officer PAN: JHHPD4720W) Tj
+/F1 10 Tf 1 0 0 1 50.00 726.00 Tm (Audit Contact: legal069.16@qa-fixture.example) Tj
+/F1 10 Tf 1 0 0 1 50.00 702.00 Tm (API Key Ref: sk_test_synthc0bb71bded787ec93a189fa2) Tj
+ET
+/OC /OC1 BDC BT
+/F1 9 Tf 1 0 0 1 50 120 Tm (Hidden OCG Layer Aadhaar: 7062 4313 2820) Tj
+ET EMC
+
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R /Annots [5 0 R] >>
+endobj
+8 0 obj
+<< /Type /Metadata /Subtype /XML /Length 490 >>
+stream
+<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/"><rdf:Description rdf:about=""><dc:creator><rdf:Seq><rdf:li>XMP-PNECW3685G</rdf:li></rdf:Seq></dc:creator><xmpMM:History><rdf:Seq><rdf:li>Edited prior draft</rdf:li></rdf:Seq></xmpMM:History></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>
+endstream
+endobj
+9 0 obj
+<< /S /JavaScript /JS (app.alert\("OpenAction JS test legal069.16@qa-fixture.example"\);) >>
+endobj
+10 0 obj
+<< /JavaScript << /Names [(InitScript) 9 0 R] >> >>
+endobj
+11 0 obj
+<< /Title (Section 1 - JHHPD4720W) /Parent 13 0 R /Dest [7 0 R /Fit] /Next 12 0 R >>
+endobj
+12 0 obj
+<< /Title (Hidden Bookmark - PNECW3685G) /Parent 13 0 R /Dest [7 0 R /Fit] /Prev 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Outlines /First 11 0 R /Last 12 0 R /Count 2 >>
+endobj
+14 0 obj
+<< /Type /OCG /Name (HiddenComplianceLayer) >>
+endobj
+15 0 obj
+<< /Title (Board Memo 0069) /Author (SynthExec PNECW3685G) /Subject (Contact legal069.16@qa-fixture.example) /Creator (SyntheticWriter 1.0) /Producer (CleanRoomPDF) /CreationDate (D:20260101000000Z) >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000000368 00000 n 
+0000000425 00000 n 
+0000000607 00000 n 
+0000001079 00000 n 
+0000001237 00000 n 
+0000001808 00000 n 
+0000001916 00000 n 
+0000001984 00000 n 
+0000002085 00000 n 
+0000002192 00000 n 
+0000002266 00000 n 
+0000002329 00000 n 
+trailer
+<< /Size 16 /Root 3 0 R /Info 15 0 R /ID [<e3ac173f725e6f5ee830248dcc40b426> <e3ac173f725e6f5ee830248dcc40b426>] >>
+startxref
+2547
+%%EOF

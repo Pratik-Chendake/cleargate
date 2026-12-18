@@ -1,0 +1,53 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+5 0 obj
+<< /Length 1192 >>
+stream
+BT
+/F2 14 Tf 1 0 0 1 50.00 790.00 Tm (TAX INVOICE - DIGITAL) Tj
+/F1 10 Tf 1 0 0 1 50.00 755.00 Tm (TAX INVOICE \(SYNTHETIC QA\)  Invoice No: INV-2026-0006) Tj
+/F1 10 Tf 1 0 0 1 50.00 731.00 Tm (Date: 2026-12-18   Place of Supply: Chennai \(33\) PIN 600001) Tj
+/F1 10 Tf 1 0 0 1 50.00 707.00 Tm (Supplier: Apex Synthetic Solutions Pvt Ltd) Tj
+/F1 10 Tf 1 0 0 1 50.00 683.00 Tm (Supplier GSTIN: 33UJHCB8778Y8Z1) Tj
+/F1 10 Tf 1 0 0 1 50.00 659.00 Tm (Supplier PAN: UJHCB8778Y) Tj
+/F1 10 Tf 1 0 0 1 50.00 635.00 Tm (Recipient: Kaveri Demo Textiles Pvt Ltd) Tj
+/F1 10 Tf 1 0 0 1 50.00 611.00 Tm (Recipient GSTIN: 10XFZFZ6766Z3ZE) Tj
+/F1 10 Tf 1 0 0 1 50.00 587.00 Tm (Recipient PAN: XFZFZ6766Z) Tj
+/F1 10 Tf 1 0 0 1 50.00 563.00 Tm (Contact Mobile: +91 90001 84764  |  Billing Email: billing006.14@synthetic-test.in) Tj
+/F1 10 Tf 1 0 0 1 50.00 539.00 Tm (Settlement Bank IFSC: TEST0782918  |  UPI VPA: gstinv006@ybl) Tj
+/F1 10 Tf 1 0 0 1 50.00 515.00 Tm (IMPS / UTR Reference No: 422888829617 \(12-digit Bank UTR\)) Tj
+/F1 10 Tf 1 0 0 1 50.00 491.00 Tm (HSN/SAC: 998314  Taxable Value: INR 42,500.00  IGST 18%: INR 7,650.00) Tj
+/F1 10 Tf 1 0 0 1 50.00 467.00 Tm (Grand Total: INR 50,150.00) Tj
+ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000000209 00000 n 
+0000000266 00000 n 
+0000001510 00000 n 
+trailer
+<< /Size 7 /Root 3 0 R /ID [<2316ab9b276916dfafe9e2aa1db6dc16> <2316ab9b276916dfafe9e2aa1db6dc16>] >>
+startxref
+1652
+%%EOF

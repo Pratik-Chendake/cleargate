@@ -1,0 +1,49 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+5 0 obj
+<< /Length 795 >>
+stream
+BT
+/F2 14 Tf 1 0 0 1 50.00 790.00 Tm (SYNTHETIC e-KYC PACKET) Tj
+/F1 10 Tf 1 0 0 1 50.00 750.00 Tm (SYNTHETIC e-KYC VERIFICATION PACKET #0032) Tj
+/F1 10 Tf 1 0 0 1 50.00 724.00 Tm (Applicant Name: Nikhil Benchverma) Tj
+/F1 10 Tf 1 0 0 1 50.00 698.00 Tm (e-Aadhaar Number: 5998 8496 1571) Tj
+/F1 10 Tf 1 0 0 1 50.00 672.00 Tm (Permanent Account Number \(PAN\): STMPY2074N) Tj
+/F1 10 Tf 1 0 0 1 50.00 646.00 Tm (Registered Mobile: +91 90003 42733) Tj
+/F1 10 Tf 1 0 0 1 50.00 620.00 Tm (Email Address: nikhil.benchverma.77@qa-fixture.example) Tj
+/F1 10 Tf 1 0 0 1 50.00 594.00 Tm (Residential City: Pune - 411001) Tj
+/F1 10 Tf 1 0 0 1 50.00 568.00 Tm (Bank IFSC: SBIN0978592  |  UPI Handle: kyc032@okaxis) Tj
+/F1 10 Tf 1 0 0 1 50.00 542.00 Tm (Linked Test Card \(Luhn\): 4000 0021 0691 7246) Tj
+ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000000209 00000 n 
+0000000266 00000 n 
+0000001112 00000 n 
+trailer
+<< /Size 7 /Root 3 0 R /ID [<4b2e59a6ce65552a1bdbba16c7b3515d> <4b2e59a6ce65552a1bdbba16c7b3515d>] >>
+startxref
+1254
+%%EOF

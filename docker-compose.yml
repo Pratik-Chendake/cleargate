@@ -1,0 +1,171 @@
+# Local development stack (<3 GB RAM total for default core profile)
+# Core services: postgres (512m) + minio (384m) + api (512m) + worker (1024m) = 2432m (<3 GB)
+# Optional antivirus scanner: `docker compose --profile av up -d`
+
+name: cleargate-local
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - max_connections=50
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cleargate}
+      POSTGRES_USER: ${POSTGRES_USER:-app_migrator}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev_local_only_change_me}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-app_migrator} -d ${POSTGRES_DB:-cleargate}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - control_plane
+
+  minio:
+    image: minio/minio:RELEASE.2024-11-07T00-52-20Z
+    restart: unless-stopped
+    mem_limit: 384m
+    cpus: 0.5
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin_local_dev}
+      MINIO_REGION: ${S3_REGION:-ap-south-1}
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - control_plane
+
+  minio-init:
+    image: minio/mc:RELEASE.2024-11-05T11-29-45Z
+    restart: "no"
+    mem_limit: 64m
+    cpus: 0.25
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mc alias set local http://minio:9000 "$${MINIO_ROOT_USER:-minioadmin}" "$${MINIO_ROOT_PASSWORD:-minioadmin_local_dev}" &&
+        mc mb --ignore-existing "local/$${S3_BUCKET:-cleargate-dev-blr1}"
+    networks:
+      - control_plane
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 1.0
+    user: "10001:10001"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=128m
+    environment:
+      APP_ENV: local
+      CLOUD_REGION: blr1
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_APP_USER:-app_runtime}:${POSTGRES_APP_PASSWORD:-dev_runtime_local_only}@postgres:5432/${POSTGRES_DB:-cleargate}
+      MIGRATOR_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-app_migrator}:${POSTGRES_PASSWORD:-dev_local_only_change_me}@postgres:5432/${POSTGRES_DB:-cleargate}
+      S3_ENDPOINT_URL: http://minio:9000
+      S3_BUCKET: ${S3_BUCKET:-cleargate-dev-blr1}
+      S3_REGION: ${S3_REGION:-ap-south-1}
+      S3_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-minioadmin}
+      S3_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin_local_dev}
+      KMS_PROVIDER: local
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-local-dev-ephemeral-jwt-signing-key-not-for-prod}
+      LOG_LEVEL: INFO
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - control_plane
+
+  worker:
+    build:
+      context: ./services/worker
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    mem_limit: 1024m
+    cpus: 2.0
+    user: "10001:10001"
+    network_mode: "none"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=256m
+      - /work:rw,noexec,nosuid,nodev,size=512m
+    # Zero DB, KMS, S3, or AI API credentials permitted in doc-worker.
+    environment:
+      MODEL_DIR: /models
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      OMP_NUM_THREADS: "4"
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+
+  clamav:
+    profiles: ["av"]
+    image: clamav/clamav:1.4_base
+    restart: unless-stopped
+    mem_limit: 1024m
+    cpus: 1.0
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m
+    volumes:
+      - clamavdb:/var/lib/clamav
+      - ./infra/docker/clamav/clamd.conf:/etc/clamav/clamd.conf:ro
+    ports:
+      - "127.0.0.1:3310:3310"
+    networks:
+      - control_plane
+
+networks:
+  control_plane:
+    driver: bridge
+
+volumes:
+  pgdata:
+  miniodata:
+  clamavdb:

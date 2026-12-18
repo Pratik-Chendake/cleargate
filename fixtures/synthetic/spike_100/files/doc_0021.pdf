@@ -1,0 +1,53 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+5 0 obj
+<< /Length 1190 >>
+stream
+BT
+/F2 14 Tf 1 0 0 1 50.00 790.00 Tm (TAX INVOICE - DIGITAL) Tj
+/F1 10 Tf 1 0 0 1 50.00 755.00 Tm (TAX INVOICE \(SYNTHETIC QA\)  Invoice No: INV-2026-0021) Tj
+/F1 10 Tf 1 0 0 1 50.00 731.00 Tm (Date: 2026-12-18   Place of Supply: New Delhi \(07\) PIN 110001) Tj
+/F1 10 Tf 1 0 0 1 50.00 707.00 Tm (Supplier: Kaveri Demo Textiles Pvt Ltd) Tj
+/F1 10 Tf 1 0 0 1 50.00 683.00 Tm (Supplier GSTIN: 07XNRCJ0334E6Z6) Tj
+/F1 10 Tf 1 0 0 1 50.00 659.00 Tm (Supplier PAN: XNRCJ0334E) Tj
+/F1 10 Tf 1 0 0 1 50.00 635.00 Tm (Recipient: Narmada Sample Engineering Pvt Ltd) Tj
+/F1 10 Tf 1 0 0 1 50.00 611.00 Tm (Recipient GSTIN: 15LRCFE4212Z7ZI) Tj
+/F1 10 Tf 1 0 0 1 50.00 587.00 Tm (Recipient PAN: LRCFE4212Z) Tj
+/F1 10 Tf 1 0 0 1 50.00 563.00 Tm (Contact Mobile: +91 90001 04886  |  Billing Email: billing021.61@example.com) Tj
+/F1 10 Tf 1 0 0 1 50.00 539.00 Tm (Settlement Bank IFSC: SYNB0917948  |  UPI VPA: gstinv021@upi) Tj
+/F1 10 Tf 1 0 0 1 50.00 515.00 Tm (IMPS / UTR Reference No: 392649988907 \(12-digit Bank UTR\)) Tj
+/F1 10 Tf 1 0 0 1 50.00 491.00 Tm (HSN/SAC: 998314  Taxable Value: INR 42,500.00  IGST 18%: INR 7,650.00) Tj
+/F1 10 Tf 1 0 0 1 50.00 467.00 Tm (Grand Total: INR 50,150.00) Tj
+ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000000209 00000 n 
+0000000266 00000 n 
+0000001508 00000 n 
+trailer
+<< /Size 7 /Root 3 0 R /ID [<6e5ed3058e67a8be577280aa3308bb3a> <6e5ed3058e67a8be577280aa3308bb3a>] >>
+startxref
+1650
+%%EOF

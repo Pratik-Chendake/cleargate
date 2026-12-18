@@ -1,0 +1,9 @@
+# Synthetic placeholder example — copy to `terraform.tfvars` (gitignored) and supply real values at deploy time.
+project_name              = "privacy-workspace"
+environment               = "staging"
+do_region                 = "blr1"
+aws_region                = "ap-south-1"
+ephemeral_doc_ttl_days    = 1
+worm_audit_retention_days = 2555
+ses_sender_domain         = "mail.example-internal.in"
+admin_ingress_cidrs       = ["203.0.113.10/32"]

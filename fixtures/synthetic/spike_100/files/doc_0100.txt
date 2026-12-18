@@ -1,0 +1,10 @@
+STANDARD OPERATING PROCEDURE & TAX SCHEDULE #0100
+Document Status: Public Reference - Zero Personal Data
+Reference Code: INV-2026-0100  |  Purchase Order: PO-450100
+SAC/HSN Classification: 490110  |  Standard GST Slab: 18%
+Warehouse Postal Zone: 400001  |  Batch Total: INR 88,636.00
+Settlement UTR Batch A: 538672240664
+Settlement UTR Batch B: 211318282243
+Section 1: All public tariff lines are computed from published rate tables.
+Section 2: Retention schedules follow statutory accounting periods without personal records.
+Section 3: Telemetry version 2.4.18 uses non-routable build identifiers.

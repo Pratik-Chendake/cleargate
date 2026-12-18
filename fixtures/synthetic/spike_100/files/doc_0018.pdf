@@ -1,0 +1,55 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+5 0 obj
+<< /Length 1121 >>
+stream
+BT
+/F2 13 Tf 1 0 0 1 40.00 785.00 Tm (KAVYA DEMOKUMAR) Tj
+/F2 10 Tf 1 0 0 1 40.00 750.00 Tm (CONTACT & KYC) Tj
+/F1 9 Tf 1 0 0 1 40.00 730.00 Tm (Location: Chennai 600001) Tj
+/F1 9 Tf 1 0 0 1 40.00 712.00 Tm (Tel: +91 90002 82989) Tj
+/F1 9 Tf 1 0 0 1 40.00 694.00 Tm (Email: kavya.demokumar.16@qa-fixture.example) Tj
+/F1 9 Tf 1 0 0 1 40.00 676.00 Tm (PAN: TLIPE3060C) Tj
+/F2 10 Tf 1 0 0 1 40.00 640.00 Tm (SKILLS) Tj
+/F1 9 Tf 1 0 0 1 40.00 622.00 Tm (Python, FastAPI, Postgres) Tj
+/F1 9 Tf 1 0 0 1 40.00 606.00 Tm (ONNX, React, Docker) Tj
+/F2 11 Tf 1 0 0 1 270.00 785.00 Tm (PROFESSIONAL EXPERIENCE) Tj
+/F2 10 Tf 1 0 0 1 270.00 760.00 Tm (Lead Architect - Synthetic Systems Pvt Ltd \(2023-2026\)) Tj
+/F1 9 Tf 1 0 0 1 270.00 742.00 Tm (Designed multi-tenant Postgres RLS services in ap-south-1.) Tj
+/F2 10 Tf 1 0 0 1 270.00 710.00 Tm (Senior Developer - Fixture Cloud LLP \(2020-2023\)) Tj
+/F1 9 Tf 1 0 0 1 270.00 692.00 Tm (Built deterministic document parsers and validation suites.) Tj
+/F2 11 Tf 1 0 0 1 270.00 650.00 Tm (EDUCATION) Tj
+/F1 9 Tf 1 0 0 1 270.00 630.00 Tm (M.Tech Information Security \(2018-2020\)) Tj
+ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000000209 00000 n 
+0000000266 00000 n 
+0000001439 00000 n 
+trailer
+<< /Size 7 /Root 3 0 R /ID [<1966932da7f1c73ae80857bcfbfa4854> <1966932da7f1c73ae80857bcfbfa4854>] >>
+startxref
+1581
+%%EOF

@@ -1,0 +1,7 @@
+RowID,PayloadFormula,PAN,GSTIN,Aadhaar,Email,Mobile,UPI
+1,=cmd|' /C calc'!A0,OCYPM0120W,29ICRCA9790M5Z1,776434564515,vendor045.31@qa-fixture.example,9000579020,tab045@okicici
+2,+SUM(1+1),,,,,,
+3,-2+3+cmd|' /C notepad'!A0,,,,,,
+4,@SUM(1+1)*cmd|' /C whoami'!A0,,,,,,
+5,"	=HYPERLINK(""http://example.invalid"",""click"")",,,,,,
+6,"=1+1",,,,,,

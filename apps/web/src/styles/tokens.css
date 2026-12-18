@@ -1,0 +1,59 @@
+@theme {
+  /* Core Calm Cybersecurity Workstation Surfaces */
+  --color-canvas: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+  --color-sidebar: #0F172A;
+  --color-sidebar-hover: #1E293B;
+  --color-sidebar-border: #1E293B;
+
+  /* Ink & Borders (WCAG AA compliant on #F8FAFC / #FFFFFF) */
+  --color-ink: #0F172A;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #475569;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  /* Primary Security Accent */
+  --color-accent: #1D4ED8;
+  --color-accent-hover: #1E40AF;
+  --color-accent-soft: #EFF6FF;
+
+  /* WCAG AA Risk & Verification Status Tokens (>= 4.5:1 text contrast) */
+  --color-risk-critical-bg: #FEF2F2;
+  --color-risk-critical-fg: #991B1B;
+  --color-risk-critical-border: #FECACA;
+  --color-risk-critical-solid: #B91C1C;
+
+  --color-risk-high-bg: #FFFBEB;
+  --color-risk-high-fg: #92400E;
+  --color-risk-high-border: #FDE68A;
+  --color-risk-high-solid: #B45309;
+
+  --color-risk-medium-bg: #EFF6FF;
+  --color-risk-medium-fg: #1E40AF;
+  --color-risk-medium-border: #BFDBFE;
+  --color-risk-medium-solid: #1D4ED8;
+
+  --color-risk-safe-bg: #ECFDF5;
+  --color-risk-safe-fg: #065F46;
+  --color-risk-safe-border: #A7F3D0;
+  --color-risk-safe-solid: #047857;
+
+  --color-risk-neutral-bg: #F1F5F9;
+  --color-risk-neutral-fg: #334155;
+  --color-risk-neutral-border: #CBD5E1;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --ws-canvas: #F8FAFC;
+  --ws-sidebar: #0F172A;
+  --ws-surface: #FFFFFF;
+  --ws-ink: #0F172A;
+  --ws-border: #E2E8F0;
+}

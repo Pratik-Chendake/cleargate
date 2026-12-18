@@ -1,0 +1,5257 @@
+{
+  "schema_version": "1.0.0",
+  "corpus_name": "spike_100",
+  "seed": 20261218,
+  "total_docs": 100,
+  "negative_control_ratio": 0.25,
+  "archetype_counts": {
+    "gst_invoice": 15,
+    "kyc_packet": 15,
+    "multi_column_cv": 15,
+    "hidden_leak_doc": 15,
+    "tabular_risk": 15,
+    "negative_control": 25
+  },
+  "documents": [
+    {
+      "doc_id": "doc_0001",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_whatsapp_scan_jpg",
+      "relative_path": "files/doc_0001.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "33ASICI0559Z5ZH",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "ASICI0559Z",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "33OVOFW2466I7Z1",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "OVOFW2466I",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90009 00643",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing001.78@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "DEMO0932851",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv001@ybl",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "224424647951"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "600001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "344be1aaa59cc2082ce1557a9cbab084679bd111c6ad029a59aacad3b5a3f861"
+    },
+    {
+      "doc_id": "doc_0002",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_digital_pdf",
+      "relative_path": "files/doc_0002.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "3281 5724 4626",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 4626"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "CYEPM9503L",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90004 97624",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "kavya.demokumar.92@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "MOCK0696221",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc002@paytm",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "CREDIT_CARD",
+          "value": "4000 0088 5385 4185",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "eba33b2b16d6dde6f47f5dccdc851f9360ffc9fb92d5f9a94f2f10bf17f0b6cf"
+    },
+    {
+      "doc_id": "doc_0003",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_pdf",
+      "relative_path": "files/doc_0003.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90008 60588",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "meera.testuser.65@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "JNQPN1822X",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "7af5b1cd4cf904e17db7003361a60c8a02a11cfce39f8fbc5ed6a0dc082910cb"
+    },
+    {
+      "doc_id": "doc_0004",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "docx_tracked_comments",
+      "relative_path": "files/doc_0004.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "AWKPV2839I",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal004.82@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "closing004.74@example.com",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "PGXCO5778P",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synth31da63aad0e826442bec5741",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "6449 3324 3672",
+          "location": "comment",
+          "masked_expected": "XXXX XXXX 3672"
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90001 99523",
+          "location": "header",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "JWT",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzeW50aC00MjEiLCJpc3MiOiJjbGVhcmdhdGUtdGVzdCJ9.k2NOl7A3YsuvwqaCWJaMpPGwbpWxJnXw",
+          "location": "footer",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "docx_w_ins",
+        "docx_w_del",
+        "docx_rsid",
+        "docx_comments",
+        "docx_core_props",
+        "docx_custom_props",
+        "docx_header_footer"
+      ],
+      "sha256": "1b5423b03bb3fa59452e5bd242145bf3299e7501342e74209d0bf5e5450907e7"
+    },
+    {
+      "doc_id": "doc_0005",
+      "archetype": "tabular_risk",
+      "sub_type": "csv_formula_injection",
+      "relative_path": "files/doc_0005.csv",
+      "mime_type": "text/csv",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "OSGPT7783A",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "16UCJCK7791I6Z4",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "979051967736",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 7736"
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor005.40@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000699746",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab005@upi",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "csv_formula_injection"
+      ],
+      "sha256": "e2b5862114e0c7d35a95ea6e87cf706350acd4fb291572fd8fb31a188e13665b"
+    },
+    {
+      "doc_id": "doc_0006",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_digital_pdf",
+      "relative_path": "files/doc_0006.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "33UJHCB8778Y8Z1",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "UJHCB8778Y",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "10XFZFZ6766Z3ZE",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "XFZFZ6766Z",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90001 84764",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing006.14@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "TEST0782918",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv006@ybl",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "422888829617"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "600001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "4216fa756321f404c7031296fc3e8103a5b8623fa4ab8cdb8ee67c00962b3d34"
+    },
+    {
+      "doc_id": "doc_0007",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_digital_pdf",
+      "relative_path": "files/doc_0007.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "720638594761",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 4761"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "ZVYPP9258R",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "09000134409",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "arjun.samplewala.12@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "MOCK0685692",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc007@upi",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "1b84da3758ad5e560e554aed5efa418f52b6f5ac0adfcc0b1d3dd5aae2f77d6d"
+    },
+    {
+      "doc_id": "doc_0008",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_docx",
+      "relative_path": "files/doc_0008.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90008 50127",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "siddharth.cleartest.86@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "FKFPT1137B",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "3995 7153 2872",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 2872"
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "e4486cecd00ad76bc9b60a7605772022bd4977be06566f535039929a8afdf6ae"
+    },
+    {
+      "doc_id": "doc_0009",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "pdf_js_hidden",
+      "relative_path": "files/doc_0009.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "MYRPJ7356S",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal009.85@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synth468697dc4563cfe8a074f6c2",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "4938 0013 9391",
+          "location": "ocg_layer",
+          "masked_expected": "XXXX XXXX 9391"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "HHSCF8850N",
+          "location": "annotation",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90004 64607",
+          "location": "annotation",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "pdf_javascript",
+        "pdf_open_action",
+        "pdf_aa",
+        "pdf_info_metadata",
+        "pdf_xmp_metadata",
+        "pdf_annotations",
+        "pdf_outlines",
+        "pdf_ocproperties"
+      ],
+      "sha256": "f4162bb3761e5f81e7d40b8fdbe1530eb6fec21782744fba5293dd0d66b91759"
+    },
+    {
+      "doc_id": "doc_0010",
+      "archetype": "tabular_risk",
+      "sub_type": "xlsx_hidden_sheets",
+      "relative_path": "files/doc_0010.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "15HPZCW4985Q1ZR",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "JMZPP3171K",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "MOCK0046018",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor010.53@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000841389",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "5389 0032 6035",
+          "location": "hidden_sheet",
+          "masked_expected": "XXXX XXXX 6035"
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab010@okicici",
+          "location": "hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "KGQCR7609D",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synthe9f8e306998e98812f0be402",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "xlsx_hidden_sheet",
+        "xlsx_very_hidden_sheet",
+        "xlsx_comments",
+        "xlsx_defined_names",
+        "xlsx_workbook_props"
+      ],
+      "sha256": "f6e5ef8dc04f69244106d4322c7bf40f890c31616d1a2f4f7e32da53a67f83e8"
+    },
+    {
+      "doc_id": "doc_0011",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_whatsapp_scan_pdf",
+      "relative_path": "files/doc_0011.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "29ISLCL5361J3ZO",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "ISLCL5361J",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "21MRPFS6261T2Z1",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "MRPFS6261T",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90005 59977",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing011.70@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "SYNB0852295",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv011@okicici",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "289960654971"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "d0956b8290a64b46775f6b39a533f5e62c69779062fc48bd1f7373fe823b3a7d"
+    },
+    {
+      "doc_id": "doc_0012",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_scan_jpg",
+      "relative_path": "files/doc_0012.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "6141 8545 2538",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 2538"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "IZWPG5813O",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90003 08089",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "diya.demokumar.66@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "MOCK0694708",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc012@okicici",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "CREDIT_CARD",
+          "value": "5100 0007 5755 0072",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "bf9fd6cc2932d517b738196d1463ad9dd12cc9e2619127eb72ee8deb9e86ee97"
+    },
+    {
+      "doc_id": "doc_0013",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_pdf",
+      "relative_path": "files/doc_0013.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90007 80188",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "meera.mocksharma.25@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "MISPI4715N",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "8deb156e7a5c8cce7d8ef620cf5f51a5fc361e0dbc2793f7b46feb987d35b4cc"
+    },
+    {
+      "doc_id": "doc_0014",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "docx_tracked_comments",
+      "relative_path": "files/doc_0014.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "YDEPH0715Y",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal014.96@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "closing014.79@synthetic-test.in",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "STXCX1413V",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synth774be38b1bef97852194bfc7",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "4246 3889 8505",
+          "location": "comment",
+          "masked_expected": "XXXX XXXX 8505"
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90007 94808",
+          "location": "header",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "JWT",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzeW50aC04NzAiLCJpc3MiOiJjbGVhcmdhdGUtdGVzdCJ9.9r6VTm5ZZzGYdVW2TL9OmO6KRZbonO8u",
+          "location": "footer",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "docx_w_ins",
+        "docx_w_del",
+        "docx_rsid",
+        "docx_comments",
+        "docx_core_props",
+        "docx_custom_props",
+        "docx_header_footer"
+      ],
+      "sha256": "9e6e9d43983cfa2d34c5bb2a75b292829968df5f76bde8b68f75d52889a51dda"
+    },
+    {
+      "doc_id": "doc_0015",
+      "archetype": "tabular_risk",
+      "sub_type": "csv_formula_injection",
+      "relative_path": "files/doc_0015.csv",
+      "mime_type": "text/csv",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "OPKPF7192W",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "27NNOCE7107Q3ZR",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "387398777384",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 7384"
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor015.18@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000592352",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab015@okicici",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "csv_formula_injection"
+      ],
+      "sha256": "4b45a9c613d45ff583008e1261376e41d1150714829ec58a857aa490640a3a89"
+    },
+    {
+      "doc_id": "doc_0016",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_whatsapp_scan_jpg",
+      "relative_path": "files/doc_0016.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "27PNMCO8024M7ZJ",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "PNMCO8024M",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "29ALPFL2887S7Z5",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "ALPFL2887S",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90004 83651",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing016.75@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "TEST0476255",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv016@oksbi",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "428687855653"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "fa682e6dc40bb072cf60ffae5692381f4366e0336077c53d590188654c252acb"
+    },
+    {
+      "doc_id": "doc_0017",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_digital_pdf",
+      "relative_path": "files/doc_0017.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "397777376598",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 6598"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "MZZPS0643I",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90001 04533",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "kavya.benchverma.36@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "HDFC0188893",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc017@paytm",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "1901bdfdcb813a24e0b192b22385a80444166dcef8b381632816d600861f3d6b"
+    },
+    {
+      "doc_id": "doc_0018",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_pdf",
+      "relative_path": "files/doc_0018.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90002 82989",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "kavya.demokumar.16@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "TLIPE3060C",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "600001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "b553c1e6e4b831899a7b5af394563dce5d75bc9150904f1359419980666b3757"
+    },
+    {
+      "doc_id": "doc_0019",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "pdf_js_hidden",
+      "relative_path": "files/doc_0019.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "TKUPP8187A",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal019.68@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synthbf3f744b19cccedb3c4738a3",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "5041 6753 6447",
+          "location": "ocg_layer",
+          "masked_expected": "XXXX XXXX 6447"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "VGPCG7470D",
+          "location": "annotation",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90008 11097",
+          "location": "annotation",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "pdf_javascript",
+        "pdf_open_action",
+        "pdf_aa",
+        "pdf_info_metadata",
+        "pdf_xmp_metadata",
+        "pdf_annotations",
+        "pdf_outlines",
+        "pdf_ocproperties"
+      ],
+      "sha256": "5122b0536c21cacd195c86d4eb8da3b110946e84917e918a1a6a9b6d57e1b55a"
+    },
+    {
+      "doc_id": "doc_0020",
+      "archetype": "tabular_risk",
+      "sub_type": "xlsx_hidden_sheets",
+      "relative_path": "files/doc_0020.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "29KNMCY6285E9ZE",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "HTAPP5206C",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "DEMO0742341",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor020.13@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000322912",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "4389 1612 8786",
+          "location": "hidden_sheet",
+          "masked_expected": "XXXX XXXX 8786"
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab020@okaxis",
+          "location": "hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "NXHCG4824B",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synth4c884ff2327d4b2acd6bb1c5",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "xlsx_hidden_sheet",
+        "xlsx_very_hidden_sheet",
+        "xlsx_comments",
+        "xlsx_defined_names",
+        "xlsx_workbook_props"
+      ],
+      "sha256": "a2c223b5f2589b78b5d439029d2f78ab2e3377449e43e2ead58668dc1170e8be"
+    },
+    {
+      "doc_id": "doc_0021",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_digital_pdf",
+      "relative_path": "files/doc_0021.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "07XNRCJ0334E6Z6",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "XNRCJ0334E",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "15LRCFE4212Z7ZI",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "LRCFE4212Z",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90001 04886",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing021.61@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "SYNB0917948",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv021@upi",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "392649988907"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "ada91e49331496f311b75457461f2de703a44983eb5fb43f5ea33e40a9ffb4e9"
+    },
+    {
+      "doc_id": "doc_0022",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_digital_pdf",
+      "relative_path": "files/doc_0022.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "8160 3962 6755",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 6755"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "AMRPJ2147N",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "09000136101",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "pooja.cleartest.24@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "MOCK0900077",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc022@ybl",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "CREDIT_CARD",
+          "value": "4000 0079 5264 7920",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "f4c2e17ca6abfdf7bc020633bf4c09be60a40c3cbcba3794a5d12a5a60970ecb"
+    },
+    {
+      "doc_id": "doc_0023",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_docx",
+      "relative_path": "files/doc_0023.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90009 23227",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "diya.samplewala.85@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "WVPPB2156B",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "6235 8817 7638",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 7638"
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "5f1f08d555665d286e2e6a05ef7b0581c92564b99c396fdabb12089fcf87a467"
+    },
+    {
+      "doc_id": "doc_0024",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "docx_tracked_comments",
+      "relative_path": "files/doc_0024.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "IOWPM0975B",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal024.31@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "closing024.68@synthetic-test.in",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "HYHCD2364T",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synth582d30402a7e80808f14fdc6",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "8202 1058 7278",
+          "location": "comment",
+          "masked_expected": "XXXX XXXX 7278"
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90002 48838",
+          "location": "header",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "JWT",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzeW50aC00ODgiLCJpc3MiOiJjbGVhcmdhdGUtdGVzdCJ9.3TmLVR5VL04CEwq1y-unkjTMrOPITWH0",
+          "location": "footer",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "docx_w_ins",
+        "docx_w_del",
+        "docx_rsid",
+        "docx_comments",
+        "docx_core_props",
+        "docx_custom_props",
+        "docx_header_footer"
+      ],
+      "sha256": "5d58963515f4d41a45d6667e1fdd92a8df99041321c4ce19285d11c05b663ba3"
+    },
+    {
+      "doc_id": "doc_0025",
+      "archetype": "tabular_risk",
+      "sub_type": "csv_formula_injection",
+      "relative_path": "files/doc_0025.csv",
+      "mime_type": "text/csv",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "EIAPR6256N",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "17FFTCI0761K1ZO",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "879729477966",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 7966"
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor025.78@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000569699",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab025@okaxis",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "csv_formula_injection"
+      ],
+      "sha256": "d2b7b892800cf7833e192e1575507ee17440a4c4ef0e5c87497154e7a259795b"
+    },
+    {
+      "doc_id": "doc_0026",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_whatsapp_scan_pdf",
+      "relative_path": "files/doc_0026.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "27WWQCF1373N7ZZ",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "WWQCF1373N",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "29PNJFO0795K1ZG",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "PNJFO0795K",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90001 45447",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing026.69@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "TEST0305360",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv026@paytm",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "881495861706"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "25491c17ffcf202bd856f0218bf36276363183d2fa4a3f14bc7252cf4891c189"
+    },
+    {
+      "doc_id": "doc_0027",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_scan_jpg",
+      "relative_path": "files/doc_0027.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "379036695906",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 5906"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "DTVPG0122T",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90005 38788",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "diya.evalnair.13@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "HDFC0264554",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc027@oksbi",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "143d681ec97fdb4a1740fedc1fc1b951494df3e911f77b0e131bbb903a4e66c0"
+    },
+    {
+      "doc_id": "doc_0028",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_pdf",
+      "relative_path": "files/doc_0028.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90003 13033",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "diya.evalnair.47@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "KJQPA7200T",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "600001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "8e88cd812b6798da0893574577c848726b796d3c7a9b2dbe3ab412843361ea28"
+    },
+    {
+      "doc_id": "doc_0029",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "pdf_js_hidden",
+      "relative_path": "files/doc_0029.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "EJVPD0080R",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal029.49@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synthd6fad8f0e636650276ea319f",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "8952 1187 5380",
+          "location": "ocg_layer",
+          "masked_expected": "XXXX XXXX 5380"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "WEMCS0426H",
+          "location": "annotation",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90004 32842",
+          "location": "annotation",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "pdf_javascript",
+        "pdf_open_action",
+        "pdf_aa",
+        "pdf_info_metadata",
+        "pdf_xmp_metadata",
+        "pdf_annotations",
+        "pdf_outlines",
+        "pdf_ocproperties"
+      ],
+      "sha256": "3e72f260c212504b9e24515c3da4be3f9f1bf33201c422e7527c335fd8a2c060"
+    },
+    {
+      "doc_id": "doc_0030",
+      "archetype": "tabular_risk",
+      "sub_type": "xlsx_hidden_sheets",
+      "relative_path": "files/doc_0030.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "11GBECY1361O3ZY",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "VDNPP4568X",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "MOCK0397702",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor030.76@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000598439",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "8199 1046 8762",
+          "location": "hidden_sheet",
+          "masked_expected": "XXXX XXXX 8762"
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab030@paytm",
+          "location": "hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "BXDCK1144J",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synth54a1f98ef5215ba0d1a22d03",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "xlsx_hidden_sheet",
+        "xlsx_very_hidden_sheet",
+        "xlsx_comments",
+        "xlsx_defined_names",
+        "xlsx_workbook_props"
+      ],
+      "sha256": "d532cac29eaed1c46d120a419dfa21a61df45e8185f940a912362b473b83a200"
+    },
+    {
+      "doc_id": "doc_0031",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_whatsapp_scan_jpg",
+      "relative_path": "files/doc_0031.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "36JXICH7173U6ZU",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "JXICH7173U",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "04CHIFK1339A6ZD",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "CHIFK1339A",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90003 95548",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing031.52@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "MOCK0136538",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv031@paytm",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "367923165603"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "a8a4396faf6ed84b8ac4bbcb8695a6c313456b5807d70c0f229e1ca5dfaaede8"
+    },
+    {
+      "doc_id": "doc_0032",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_digital_pdf",
+      "relative_path": "files/doc_0032.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "5998 8496 1571",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 1571"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "STMPY2074N",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90003 42733",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "nikhil.benchverma.77@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "SBIN0978592",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc032@okaxis",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "CREDIT_CARD",
+          "value": "4000 0021 0691 7246",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "411001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "4f9489adc5725661a5d2926da310b38d0b5ac571d307463168cb188730f61305"
+    },
+    {
+      "doc_id": "doc_0033",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_pdf",
+      "relative_path": "files/doc_0033.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90004 07503",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "siddharth.synthrao.63@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "HQUPG7819V",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "411001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "148a0df54a83bf40f40a7618a197b44f835db77542e04452b47e18ef0b97faa4"
+    },
+    {
+      "doc_id": "doc_0034",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "docx_tracked_comments",
+      "relative_path": "files/doc_0034.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "OAMPD9753B",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal034.63@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "closing034.71@qa-fixture.example",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "KOCCH7866W",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synth9a8ee5df7c31cfceddf4c17d",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "4411 5073 7215",
+          "location": "comment",
+          "masked_expected": "XXXX XXXX 7215"
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90004 77086",
+          "location": "header",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "JWT",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzeW50aC05NTgiLCJpc3MiOiJjbGVhcmdhdGUtdGVzdCJ9.jU6XaQlTq840R_G6gVvJB1MaXPggqWIi",
+          "location": "footer",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "docx_w_ins",
+        "docx_w_del",
+        "docx_rsid",
+        "docx_comments",
+        "docx_core_props",
+        "docx_custom_props",
+        "docx_header_footer"
+      ],
+      "sha256": "ac4c91c1d3f61f9f3d05692e0f689b820e424d17f23b6cb9885519b28fd521e9"
+    },
+    {
+      "doc_id": "doc_0035",
+      "archetype": "tabular_risk",
+      "sub_type": "csv_formula_injection",
+      "relative_path": "files/doc_0035.csv",
+      "mime_type": "text/csv",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "SDYPQ1129R",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "21RVECX0864U5ZY",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "436468339032",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 9032"
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor035.27@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000968744",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab035@okicici",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "csv_formula_injection"
+      ],
+      "sha256": "882518ce135a54f547da453dd9f262b101f624416b67143c1e40e5d16a463a0d"
+    },
+    {
+      "doc_id": "doc_0036",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_digital_pdf",
+      "relative_path": "files/doc_0036.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "36CTMCM5565O9Z9",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "CTMCM5565O",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "10EJFFB7388F1ZZ",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "EJFFB7388F",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90005 42763",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing036.12@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "TEST0826068",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv036@oksbi",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "852921562260"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "bf97639dd3e64c2864f425fdbd7b234102d8de9af8963d23aa74a62e7d8664a6"
+    },
+    {
+      "doc_id": "doc_0037",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_digital_pdf",
+      "relative_path": "files/doc_0037.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "803343571050",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 1050"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "MHYPA2378A",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "09000779141",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "pooja.samplewala.30@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "DEMO0739294",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc037@ybl",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "c87a8390d08f6e5825a4fa0fd93a4ff953804bad273c0b5924f3d8274ac889ab"
+    },
+    {
+      "doc_id": "doc_0038",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_docx",
+      "relative_path": "files/doc_0038.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90006 31664",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "aarav.qaikar.53@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "PJGPL0692W",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "9479 2504 9228",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 9228"
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "7c11b9bb8224c52d0013416b3d27e9139cc839190031960d56181e67d80df2fc"
+    },
+    {
+      "doc_id": "doc_0039",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "pdf_js_hidden",
+      "relative_path": "files/doc_0039.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "HNVPF4986O",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal039.36@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synth414901fa9640aa9c4222c53b",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "3896 5860 4283",
+          "location": "ocg_layer",
+          "masked_expected": "XXXX XXXX 4283"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "QMBCW7540H",
+          "location": "annotation",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90002 24770",
+          "location": "annotation",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "pdf_javascript",
+        "pdf_open_action",
+        "pdf_aa",
+        "pdf_info_metadata",
+        "pdf_xmp_metadata",
+        "pdf_annotations",
+        "pdf_outlines",
+        "pdf_ocproperties"
+      ],
+      "sha256": "d84f0f55b0b587fba137e2bd583a242f33a9e0c3f28d2097c05dabd95d966718"
+    },
+    {
+      "doc_id": "doc_0040",
+      "archetype": "tabular_risk",
+      "sub_type": "xlsx_hidden_sheets",
+      "relative_path": "files/doc_0040.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "10MKTCN4510J4ZJ",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "RFSPH7022K",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "DEMO0007899",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor040.82@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000758827",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "4736 5952 0468",
+          "location": "hidden_sheet",
+          "masked_expected": "XXXX XXXX 0468"
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab040@ybl",
+          "location": "hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "FTMCD7664Z",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synth0b80f75dcf5840639ea832e5",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "xlsx_hidden_sheet",
+        "xlsx_very_hidden_sheet",
+        "xlsx_comments",
+        "xlsx_defined_names",
+        "xlsx_workbook_props"
+      ],
+      "sha256": "9e8530807a351bb8f680d746936774a61ca06df7285c6dd96b3709e0b0c192f3"
+    },
+    {
+      "doc_id": "doc_0041",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_whatsapp_scan_pdf",
+      "relative_path": "files/doc_0041.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "27HDRCL8903S5ZW",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "HDRCL8903S",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "06IGXFF9784C6Z2",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "IGXFF9784C",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90007 65225",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing041.64@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "SBIN0471091",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv041@ybl",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "743917149178"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "32727faa0418ec27dc983a10f52330ca6a17c15caf61c906d5651869641ae013"
+    },
+    {
+      "doc_id": "doc_0042",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_scan_jpg",
+      "relative_path": "files/doc_0042.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "5298 0921 7517",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 7517"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "XZOPU8785V",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90009 09993",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "aarav.mocksharma.92@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "MOCK0040449",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc042@ybl",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "CREDIT_CARD",
+          "value": "5100 0068 5031 8085",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "0e20d2342c14295b5f923304f4249411cc3cd8c156135610c55c75bbea2c81a0"
+    },
+    {
+      "doc_id": "doc_0043",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_pdf",
+      "relative_path": "files/doc_0043.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90009 87190",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "sneha.mocksharma.70@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "KBQPA1631E",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "bce8e627c4d786a8d6d0563418690aa2cfbca8b0d1b25f3dc2dab647d593fd8f"
+    },
+    {
+      "doc_id": "doc_0044",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "docx_tracked_comments",
+      "relative_path": "files/doc_0044.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "LOMPV5498N",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal044.17@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "closing044.74@synthetic-test.in",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "YHKCV3721O",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synth033c48e7832b506e83d6cfd1",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "8325 3553 3625",
+          "location": "comment",
+          "masked_expected": "XXXX XXXX 3625"
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90008 13496",
+          "location": "header",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "JWT",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzeW50aC02MDYiLCJpc3MiOiJjbGVhcmdhdGUtdGVzdCJ9._w-J_4qxhahmW7Cor1ZxPH093otKC0vK",
+          "location": "footer",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "docx_w_ins",
+        "docx_w_del",
+        "docx_rsid",
+        "docx_comments",
+        "docx_core_props",
+        "docx_custom_props",
+        "docx_header_footer"
+      ],
+      "sha256": "a8e6deb6844d9a99eac3ce4f048b5cc5465b91ff43d3f289a8cb6756c6d84028"
+    },
+    {
+      "doc_id": "doc_0045",
+      "archetype": "tabular_risk",
+      "sub_type": "csv_formula_injection",
+      "relative_path": "files/doc_0045.csv",
+      "mime_type": "text/csv",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "OCYPM0120W",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "29ICRCA9790M5Z1",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "776434564515",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 4515"
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor045.31@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000579020",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab045@okicici",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "csv_formula_injection"
+      ],
+      "sha256": "f501392dc9fdea79403a62957efffae09da9a865b9a8fe67a550b755329d42e0"
+    },
+    {
+      "doc_id": "doc_0046",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_whatsapp_scan_jpg",
+      "relative_path": "files/doc_0046.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "27QXMCM9947Y4ZX",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "QXMCM9947Y",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "23XXWFI4650M8ZO",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "XXWFI4650M",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90008 34157",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing046.18@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "DEMO0505546",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv046@paytm",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "407815532786"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "411001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "d49cf227938cf89ce7700d4d23d2dff42f6f7a4c49465bfa74de25763595e667"
+    },
+    {
+      "doc_id": "doc_0047",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_digital_pdf",
+      "relative_path": "files/doc_0047.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "799741161817",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 1817"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "POXPR3681O",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90001 52278",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "meera.qaikar.41@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "SBIN0272261",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc047@okicici",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "c26738d3afe20f36b3d0b6b93a6acfb8807e17ae2021b18ed264caa6c727cefe"
+    },
+    {
+      "doc_id": "doc_0048",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_pdf",
+      "relative_path": "files/doc_0048.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90009 73994",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "ananya.evalnair.79@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "XQNPV1810N",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "c38c5384847f2cdfa497826d8f13d8c020a9fc1fb13a036324704614470e3114"
+    },
+    {
+      "doc_id": "doc_0049",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "pdf_js_hidden",
+      "relative_path": "files/doc_0049.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "CYPPR8978H",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal049.29@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_syntha0104e226647d96b65a97b07",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "3652 1453 2428",
+          "location": "ocg_layer",
+          "masked_expected": "XXXX XXXX 2428"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "CMACI9527A",
+          "location": "annotation",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90008 05383",
+          "location": "annotation",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "pdf_javascript",
+        "pdf_open_action",
+        "pdf_aa",
+        "pdf_info_metadata",
+        "pdf_xmp_metadata",
+        "pdf_annotations",
+        "pdf_outlines",
+        "pdf_ocproperties"
+      ],
+      "sha256": "341a29e2f465387f8e78a9ac4fe0a233e74639c911d84377579977408e31caf8"
+    },
+    {
+      "doc_id": "doc_0050",
+      "archetype": "tabular_risk",
+      "sub_type": "xlsx_hidden_sheets",
+      "relative_path": "files/doc_0050.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "22TFPCV4777Q2ZH",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "SHAPW4175Q",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "MOCK0527548",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor050.50@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000341204",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "4845 3258 3325",
+          "location": "hidden_sheet",
+          "masked_expected": "XXXX XXXX 3325"
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab050@upi",
+          "location": "hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "ENBCE4644N",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synthcd7770c98c8f80c16105de23",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "xlsx_hidden_sheet",
+        "xlsx_very_hidden_sheet",
+        "xlsx_comments",
+        "xlsx_defined_names",
+        "xlsx_workbook_props"
+      ],
+      "sha256": "22039d58b321bbcc8ab5495110cd143c1b7009dbaef1998945716f4fd6d944d7"
+    },
+    {
+      "doc_id": "doc_0051",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_digital_pdf",
+      "relative_path": "files/doc_0051.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "27PMTCL4490T5ZZ",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "PMTCL4490T",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "18MBOFS2551B6ZQ",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "MBOFS2551B",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90004 05610",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing051.35@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "SBIN0402433",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv051@paytm",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "309467366096"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "411001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "7d121111712176559d71ecc92c486788ab6ebcf8c5968cd531036b6c83a24fae"
+    },
+    {
+      "doc_id": "doc_0052",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_digital_pdf",
+      "relative_path": "files/doc_0052.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "2519 4147 4557",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 4557"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "ESVPX0524V",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "09000782772",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "diya.synthrao.46@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "MOCK0436460",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc052@oksbi",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "CREDIT_CARD",
+          "value": "4000 0014 3754 3994",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "79618c65c4b856dd25f207bc46fcb1fd8da70ed2a7b39dfd59cf749aa84fdafd"
+    },
+    {
+      "doc_id": "doc_0053",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_docx",
+      "relative_path": "files/doc_0053.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90008 73527",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "arjun.cleartest.90@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "EQVPL0212O",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "3732 2096 2192",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 2192"
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "4572ad878aca469233915ec703757a64331e97fd57f371a3b722e469e59230b8"
+    },
+    {
+      "doc_id": "doc_0054",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "docx_tracked_comments",
+      "relative_path": "files/doc_0054.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "HYSPE2847O",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal054.67@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "closing054.35@example.com",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "AZMCY9660V",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synthfbb80db727192d7afb4b05f4",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "4470 5869 6626",
+          "location": "comment",
+          "masked_expected": "XXXX XXXX 6626"
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90006 95471",
+          "location": "header",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "JWT",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzeW50aC00NTUiLCJpc3MiOiJjbGVhcmdhdGUtdGVzdCJ9.ZEoIFxnpvjBkujxw6iPH2yUuu4P2U2Lm",
+          "location": "footer",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "docx_w_ins",
+        "docx_w_del",
+        "docx_rsid",
+        "docx_comments",
+        "docx_core_props",
+        "docx_custom_props",
+        "docx_header_footer"
+      ],
+      "sha256": "65e5542bb29a5f6992be9cff9a0af87e54d8b7ef0812697aadb8f425068d57ec"
+    },
+    {
+      "doc_id": "doc_0055",
+      "archetype": "tabular_risk",
+      "sub_type": "csv_formula_injection",
+      "relative_path": "files/doc_0055.csv",
+      "mime_type": "text/csv",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "CVVPK2368A",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "08LXGCO4654E7ZM",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "805046501898",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 1898"
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor055.30@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000509070",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab055@paytm",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "csv_formula_injection"
+      ],
+      "sha256": "4215776817804acae064c13474f9249cf73534fd6cd67f01671f7fee2aae1274"
+    },
+    {
+      "doc_id": "doc_0056",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_whatsapp_scan_pdf",
+      "relative_path": "files/doc_0056.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "33YBPCF2631V1Z7",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "YBPCF2631V",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "21EFJFQ5921O3ZI",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "EFJFQ5921O",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90002 97197",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing056.15@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "DEMO0329613",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv056@okaxis",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "680402614329"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "600001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "ce0992098825129f2faa399c6eac29d0fec38787993bfaa3908b41fd822f6261"
+    },
+    {
+      "doc_id": "doc_0057",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_scan_jpg",
+      "relative_path": "files/doc_0057.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "213922575514",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 5514"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "SXUPU9619L",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90004 57229",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "nikhil.fixturepatel.99@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "HDFC0955964",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc057@upi",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "4085396cf7b7765f27bfa05790e2c75092c90e13dfbc41a4127ea363f11bf60c"
+    },
+    {
+      "doc_id": "doc_0058",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_pdf",
+      "relative_path": "files/doc_0058.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90008 17423",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "pooja.demokumar.96@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "EWIPJ2008R",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "f5b6d2916a08829556b340b99545b5449da76df665052503f2bec5324054aac7"
+    },
+    {
+      "doc_id": "doc_0059",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "pdf_js_hidden",
+      "relative_path": "files/doc_0059.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "PFXPI5171D",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal059.67@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synth59500a99f46931dbc63d3ec1",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "4346 6981 0733",
+          "location": "ocg_layer",
+          "masked_expected": "XXXX XXXX 0733"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "EPICQ0643G",
+          "location": "annotation",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90009 57618",
+          "location": "annotation",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "pdf_javascript",
+        "pdf_open_action",
+        "pdf_aa",
+        "pdf_info_metadata",
+        "pdf_xmp_metadata",
+        "pdf_annotations",
+        "pdf_outlines",
+        "pdf_ocproperties"
+      ],
+      "sha256": "ea851938f012f3ba89a258902dd5bc65ecdec6082dbb976f275c51c940b2aa4d"
+    },
+    {
+      "doc_id": "doc_0060",
+      "archetype": "tabular_risk",
+      "sub_type": "xlsx_hidden_sheets",
+      "relative_path": "files/doc_0060.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "13DLICT7066A7ZO",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "PJDPF2675W",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "SBIN0676780",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor060.92@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000168680",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "3906 7009 8667",
+          "location": "hidden_sheet",
+          "masked_expected": "XXXX XXXX 8667"
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab060@upi",
+          "location": "hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "RSICY9025B",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synth68cb8522e1355315a6c0c104",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "xlsx_hidden_sheet",
+        "xlsx_very_hidden_sheet",
+        "xlsx_comments",
+        "xlsx_defined_names",
+        "xlsx_workbook_props"
+      ],
+      "sha256": "863952fe8495f380e1176cd23fa35659684b378b15954b0adab1db96b5b059e6"
+    },
+    {
+      "doc_id": "doc_0061",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_whatsapp_scan_jpg",
+      "relative_path": "files/doc_0061.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "27ABLCA8196Q3ZH",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "ABLCA8196Q",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "29IZQFM9866E4ZQ",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "IZQFM9866E",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90008 46237",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing061.12@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "MOCK0807625",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv061@okaxis",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "321812682987"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "09935f404683eecb7195f083dbf5cdae62842a2a3bcc326fd7247e85d1f03f5b"
+    },
+    {
+      "doc_id": "doc_0062",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_digital_pdf",
+      "relative_path": "files/doc_0062.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "9717 3402 0527",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 0527"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "NMCPW3239T",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90009 29546",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "sneha.demokumar.67@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "SBIN0372030",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc062@paytm",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "CREDIT_CARD",
+          "value": "5100 0029 6534 2441",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "e4f74f720a237c4d96cd58d519372ce8a40353a09e1d7fafbe3a7fec96dad178"
+    },
+    {
+      "doc_id": "doc_0063",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_pdf",
+      "relative_path": "files/doc_0063.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90003 98991",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "neha.synthrao.38@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "KARPY3695I",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "f435686635d7dcaa5b58e0bc7da67221b154a18de1325d038ad4e7da7832a5c2"
+    },
+    {
+      "doc_id": "doc_0064",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "docx_tracked_comments",
+      "relative_path": "files/doc_0064.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "YNMPF9998L",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal064.21@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "closing064.81@qa-fixture.example",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "GRMCC4104V",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_syntha6de483210b1dd3ef41d75e5",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "7424 9011 4549",
+          "location": "comment",
+          "masked_expected": "XXXX XXXX 4549"
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90004 25789",
+          "location": "header",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "JWT",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzeW50aC0xMTMiLCJpc3MiOiJjbGVhcmdhdGUtdGVzdCJ9.w5fKnh_p_uR0rBu7MJ1E70CT6m1cmF9f",
+          "location": "footer",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "docx_w_ins",
+        "docx_w_del",
+        "docx_rsid",
+        "docx_comments",
+        "docx_core_props",
+        "docx_custom_props",
+        "docx_header_footer"
+      ],
+      "sha256": "e5a36c88c50238b94b764d244675936ae447aaafeb62bc477bb12bb9b146f2ac"
+    },
+    {
+      "doc_id": "doc_0065",
+      "archetype": "tabular_risk",
+      "sub_type": "csv_formula_injection",
+      "relative_path": "files/doc_0065.csv",
+      "mime_type": "text/csv",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "QYUPG3305E",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "03QSTCL0559U9ZW",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "718854322603",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 2603"
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor065.55@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000243392",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab065@paytm",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "csv_formula_injection"
+      ],
+      "sha256": "4d7efea010800d63bf6d47f862264f05ae07efe2663bddaaae025acd94d59d54"
+    },
+    {
+      "doc_id": "doc_0066",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_digital_pdf",
+      "relative_path": "files/doc_0066.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "07SPOCK0468L4ZL",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "SPOCK0468L",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "01JHUFA7841D2ZX",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "JHUFA7841D",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90009 05984",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing066.18@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "HDFC0049774",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv066@okicici",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "817567943949"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "faa58343a694bb2a3030d0365907d3b3fb74a60fa8b048cd70ba8c7e18e18bd5"
+    },
+    {
+      "doc_id": "doc_0067",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_digital_pdf",
+      "relative_path": "files/doc_0067.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "963338561831",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 1831"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "SCIPQ4449E",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "09000974746",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vikram.evalnair.41@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "SBIN0481043",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc067@paytm",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "52224dc5ed34f5608070a18ec2ecce9e8b45b8e25238453012635c67493f2a73"
+    },
+    {
+      "doc_id": "doc_0068",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_docx",
+      "relative_path": "files/doc_0068.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90009 19189",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "diya.fixturepatel.62@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "OUVPB2480H",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "7066 6671 0047",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 0047"
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "85d526bbe470b36bdea4f9914540a77d8758334585fc731b57e0c7703a6e33c9"
+    },
+    {
+      "doc_id": "doc_0069",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "pdf_js_hidden",
+      "relative_path": "files/doc_0069.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "JHHPD4720W",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal069.16@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synthc0bb71bded787ec93a189fa2",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "7062 4313 2820",
+          "location": "ocg_layer",
+          "masked_expected": "XXXX XXXX 2820"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "PNECW3685G",
+          "location": "annotation",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90005 10395",
+          "location": "annotation",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "pdf_javascript",
+        "pdf_open_action",
+        "pdf_aa",
+        "pdf_info_metadata",
+        "pdf_xmp_metadata",
+        "pdf_annotations",
+        "pdf_outlines",
+        "pdf_ocproperties"
+      ],
+      "sha256": "f648928bf2a7a643dace2467cf421d4c3032b5d224e965b4511e74002e16e6cd"
+    },
+    {
+      "doc_id": "doc_0070",
+      "archetype": "tabular_risk",
+      "sub_type": "xlsx_hidden_sheets",
+      "relative_path": "files/doc_0070.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "19YDNCC1777F7ZC",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "DYGPP4637W",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "SBIN0127822",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor070.25@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000478047",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "3906 3026 0581",
+          "location": "hidden_sheet",
+          "masked_expected": "XXXX XXXX 0581"
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab070@okicici",
+          "location": "hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "NNRCL4936P",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synthc2809193ec0a54c9a0c40772",
+          "location": "very_hidden_sheet",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "xlsx_hidden_sheet",
+        "xlsx_very_hidden_sheet",
+        "xlsx_comments",
+        "xlsx_defined_names",
+        "xlsx_workbook_props"
+      ],
+      "sha256": "ec7af084cf52c67d61a2a4b2e1b723933598dbe4bca2ff1c2c89de6aeb1205b0"
+    },
+    {
+      "doc_id": "doc_0071",
+      "archetype": "gst_invoice",
+      "sub_type": "gst_whatsapp_scan_pdf",
+      "relative_path": "files/doc_0071.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "GSTIN",
+          "value": "33JMYCF2579Y8ZY",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "JMYCF2579Y",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "17DIAFJ4228S9Z5",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "DIAFJ4228S",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90006 73173",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "billing071.47@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "HDFC0200767",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "gstinv071@okaxis",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "794515401762"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "600001"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "8795cdec6609b978809a518b48c7f1538315406a51446c09c4e01a91d73225ff"
+    },
+    {
+      "doc_id": "doc_0072",
+      "archetype": "kyc_packet",
+      "sub_type": "kyc_scan_jpg",
+      "relative_path": "files/doc_0072.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "AADHAAR",
+          "value": "5779 4686 1331",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 1331"
+        },
+        {
+          "entity_type": "PAN",
+          "value": "QNWPN8424Q",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90006 00444",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "neha.demokumar.58@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IFSC",
+          "value": "HDFC0454863",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "kyc072@ybl",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "CREDIT_CARD",
+          "value": "5100 0062 7551 8178",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "600001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "bb99849253ede2d6dbca09aa848e82559e2fd4d5bedc0ba02782ec62050ca086"
+    },
+    {
+      "doc_id": "doc_0073",
+      "archetype": "multi_column_cv",
+      "sub_type": "cv_two_col_pdf",
+      "relative_path": "files/doc_0073.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90003 93242",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "sneha.qaikar.20@example.com",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "HRHPO7478G",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "74ee131965ed7b3e5248c5782a7caae94827288bbe80b0b9349759edf0838cd5"
+    },
+    {
+      "doc_id": "doc_0074",
+      "archetype": "hidden_leak_doc",
+      "sub_type": "docx_tracked_comments",
+      "relative_path": "files/doc_0074.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "UDWPC6211S",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "legal074.58@qa-fixture.example",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "closing074.47@synthetic-test.in",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "PAN",
+          "value": "HZDCP4248H",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "API_KEY",
+          "value": "sk_test_synthd4679849b0d6bc8bb3ff4c7c",
+          "location": "revision",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "2457 0026 7056",
+          "location": "comment",
+          "masked_expected": "XXXX XXXX 7056"
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "+91 90003 93773",
+          "location": "header",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "JWT",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzeW50aC05MjIiLCJpc3MiOiJjbGVhcmdhdGUtdGVzdCJ9.kZX1Sq0V6VkHy-maX4XYduD7pVIiic1I",
+          "location": "footer",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "docx_w_ins",
+        "docx_w_del",
+        "docx_rsid",
+        "docx_comments",
+        "docx_core_props",
+        "docx_custom_props",
+        "docx_header_footer"
+      ],
+      "sha256": "d34243c6cae5d6b6282805825b024663db8742a3b7748b7cb4299b6007f4b584"
+    },
+    {
+      "doc_id": "doc_0075",
+      "archetype": "tabular_risk",
+      "sub_type": "csv_formula_injection",
+      "relative_path": "files/doc_0075.csv",
+      "mime_type": "text/csv",
+      "is_negative_control": false,
+      "expected_entities": [
+        {
+          "entity_type": "PAN",
+          "value": "KRGPO9719M",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "GSTIN",
+          "value": "15HMBCA7110T4ZJ",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "AADHAAR",
+          "value": "922620635663",
+          "location": "body",
+          "masked_expected": "XXXX XXXX 5663"
+        },
+        {
+          "entity_type": "EMAIL",
+          "value": "vendor075.85@synthetic-test.in",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "IN_MOBILE",
+          "value": "9000665521",
+          "location": "body",
+          "masked_expected": null
+        },
+        {
+          "entity_type": "UPI_VPA",
+          "value": "tab075@ybl",
+          "location": "body",
+          "masked_expected": null
+        }
+      ],
+      "planted_lookalikes": [],
+      "expected_hidden_layers": [
+        "csv_formula_injection"
+      ],
+      "sha256": "5c380e4115b574045a09414050473e9d0df57fcf6c0f840b21b37715b2936968"
+    },
+    {
+      "doc_id": "doc_0076",
+      "archetype": "negative_control",
+      "sub_type": "neg_txt",
+      "relative_path": "files/doc_0076.txt",
+      "mime_type": "text/plain",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "560980912821"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "962967033397"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "851762"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0076"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "b7ae7d66d14ac2b48338954b4131e65ad3ceec199bc68e4b09ea0d9e005bee61"
+    },
+    {
+      "doc_id": "doc_0077",
+      "archetype": "negative_control",
+      "sub_type": "neg_jpg",
+      "relative_path": "files/doc_0077.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "768786658802"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "614391741748"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998313"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "600001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0077"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "12d6b44b5e6ecf9553d50de2f0b5acea247fc6c5ea154463d12c493bbb4d599c"
+    },
+    {
+      "doc_id": "doc_0078",
+      "archetype": "negative_control",
+      "sub_type": "neg_pdf",
+      "relative_path": "files/doc_0078.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "907174656329"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "275291954842"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "851762"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0078"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "0e2b58fc4a3f66df5eea318aae3424d944575b24c5d555c23939ca8b5c5f8eb2"
+    },
+    {
+      "doc_id": "doc_0079",
+      "archetype": "negative_control",
+      "sub_type": "neg_docx",
+      "relative_path": "files/doc_0079.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "330237694055"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "732872494056"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "847130"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0079"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "5945b47e408f698350253a9c7667619c7dd08a39c2bcdba65ec048d28158c3cf"
+    },
+    {
+      "doc_id": "doc_0080",
+      "archetype": "negative_control",
+      "sub_type": "neg_xlsx",
+      "relative_path": "files/doc_0080.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "921978857737"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "803167547794"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "847130"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0080"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "8c92eca6e067dd82288e3040619d45744106bf8b0c93e6a12047926c6a15658f"
+    },
+    {
+      "doc_id": "doc_0081",
+      "archetype": "negative_control",
+      "sub_type": "neg_csv",
+      "relative_path": "files/doc_0081.csv",
+      "mime_type": "text/csv",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "689874315100"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "837083097259"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "490110"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0081"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "0ac8c24a44e601db71c76dbd5c58e598c7d772e4affc596192b68b313693c52e"
+    },
+    {
+      "doc_id": "doc_0082",
+      "archetype": "negative_control",
+      "sub_type": "neg_txt",
+      "relative_path": "files/doc_0082.txt",
+      "mime_type": "text/plain",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "704865258281"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "905442301809"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "851762"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0082"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "f6ca3329d42d80274f44551a2ebc75f52d7d1d8399020f0a889a104cbe4e9b40"
+    },
+    {
+      "doc_id": "doc_0083",
+      "archetype": "negative_control",
+      "sub_type": "neg_jpg",
+      "relative_path": "files/doc_0083.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "843310647871"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "335462189909"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0083"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "66a6515228ab9fee4b711a0e0b8a794d7d6ede98cedcf142f888c6b234895d70"
+    },
+    {
+      "doc_id": "doc_0084",
+      "archetype": "negative_control",
+      "sub_type": "neg_pdf",
+      "relative_path": "files/doc_0084.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "299980868468"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "489795375554"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998313"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0084"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "838d4d5a39fd2c119b410131755cce299550bb5bc1ba14bf158b762c44dfe0ed"
+    },
+    {
+      "doc_id": "doc_0085",
+      "archetype": "negative_control",
+      "sub_type": "neg_docx",
+      "relative_path": "files/doc_0085.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "709948477425"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "956916682154"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "490110"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0085"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "045e3ad7698f5a25bd8fc06d5f7bf03f54cfeece12af27548279272df24e5c73"
+    },
+    {
+      "doc_id": "doc_0086",
+      "archetype": "negative_control",
+      "sub_type": "neg_xlsx",
+      "relative_path": "files/doc_0086.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "984564996890"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "511545247498"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "851762"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "600001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0086"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "1c323c8167dfc4a26a241002a2da9ea12b14e05e7dbf021d9a89c92002ce9b72"
+    },
+    {
+      "doc_id": "doc_0087",
+      "archetype": "negative_control",
+      "sub_type": "neg_csv",
+      "relative_path": "files/doc_0087.csv",
+      "mime_type": "text/csv",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "757416030573"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "761358227798"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "851762"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0087"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "bc067cc95d55a884afe1ec1757360e1ef0cb364644414b18cd4f08b0796ebd80"
+    },
+    {
+      "doc_id": "doc_0088",
+      "archetype": "negative_control",
+      "sub_type": "neg_txt",
+      "relative_path": "files/doc_0088.txt",
+      "mime_type": "text/plain",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "616985898530"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "487257041613"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "490110"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0088"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "a91a0c4d8ff9332bd5c2b2b0747637a02d56f29fcdfb541997b685c4bec9bf67"
+    },
+    {
+      "doc_id": "doc_0089",
+      "archetype": "negative_control",
+      "sub_type": "neg_jpg",
+      "relative_path": "files/doc_0089.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "212569859146"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "580940465848"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0089"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "80dc84fd5ee825890adbda486735dbedebbf66c225543d20d2acb883a2019fc5"
+    },
+    {
+      "doc_id": "doc_0090",
+      "archetype": "negative_control",
+      "sub_type": "neg_pdf",
+      "relative_path": "files/doc_0090.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "450213899858"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "956011456097"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "490110"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0090"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "67e6f4711b42c3ae8879561dab9a4f2e7d2fa3bc15324065ddbf8607e3db2210"
+    },
+    {
+      "doc_id": "doc_0091",
+      "archetype": "negative_control",
+      "sub_type": "neg_docx",
+      "relative_path": "files/doc_0091.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "782265540243"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "876023009429"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "847130"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0091"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "4e49c28fcc1260290f9b9d4cd2e1fdf9a1c27ebdbee55cd4793a55df5ef53e3f"
+    },
+    {
+      "doc_id": "doc_0092",
+      "archetype": "negative_control",
+      "sub_type": "neg_xlsx",
+      "relative_path": "files/doc_0092.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "882183720217"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "704138672210"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0092"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "5a9ba45f1bafb5b8738302c11f93576af156c5aad91b4b27f1c579159cfb009b"
+    },
+    {
+      "doc_id": "doc_0093",
+      "archetype": "negative_control",
+      "sub_type": "neg_csv",
+      "relative_path": "files/doc_0093.csv",
+      "mime_type": "text/csv",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "256531672831"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "673823315827"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "851762"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0093"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "9200083b5f88e1ab47e9953f6e83d13b0956b57d3c2b91664c3a6b9af1602abc"
+    },
+    {
+      "doc_id": "doc_0094",
+      "archetype": "negative_control",
+      "sub_type": "neg_txt",
+      "relative_path": "files/doc_0094.txt",
+      "mime_type": "text/plain",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "658936679415"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "439238474099"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "490110"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0094"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "c9496015a9403d089c5714de4ccff1ebf5957af81e1ced9327d147c0e3a53774"
+    },
+    {
+      "doc_id": "doc_0095",
+      "archetype": "negative_control",
+      "sub_type": "neg_jpg",
+      "relative_path": "files/doc_0095.jpg",
+      "mime_type": "image/jpeg",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "206345301134"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "783526358576"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "110001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0095"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "064c7e4e6747c91bb6217c6f39f78feef6429815d6cb8eb9f9cec0548622194d"
+    },
+    {
+      "doc_id": "doc_0096",
+      "archetype": "negative_control",
+      "sub_type": "neg_pdf",
+      "relative_path": "files/doc_0096.pdf",
+      "mime_type": "application/pdf",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "215247084488"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "621893710928"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "560001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0096"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "ffb5f522da390fca26291419307339c98f79199467ea0b1b30a7791346161607"
+    },
+    {
+      "doc_id": "doc_0097",
+      "archetype": "negative_control",
+      "sub_type": "neg_docx",
+      "relative_path": "files/doc_0097.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "222630716580"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "720090578656"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "998314"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "600001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0097"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "cc6b7d1a06e91f521fbe413e128ef4bbda6df6f93e936ea5c4fdcb0e71a99933"
+    },
+    {
+      "doc_id": "doc_0098",
+      "archetype": "negative_control",
+      "sub_type": "neg_xlsx",
+      "relative_path": "files/doc_0098.xlsx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "835119608978"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "805601985181"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "851762"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "600001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0098"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "37e32f65e73856991e73e4b096b157e63f3573c657a0ffda4f25d1215b8e3935"
+    },
+    {
+      "doc_id": "doc_0099",
+      "archetype": "negative_control",
+      "sub_type": "neg_csv",
+      "relative_path": "files/doc_0099.csv",
+      "mime_type": "text/csv",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "908216427536"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "632285249692"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "851762"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "500001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0099"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "09af05348989e796b6bcc6458efbb1863715e13666292b02b1ab346d02c8beb6"
+    },
+    {
+      "doc_id": "doc_0100",
+      "archetype": "negative_control",
+      "sub_type": "neg_txt",
+      "relative_path": "files/doc_0100.txt",
+      "mime_type": "text/plain",
+      "is_negative_control": true,
+      "expected_entities": [],
+      "planted_lookalikes": [
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "538672240664"
+        },
+        {
+          "lookalike_type": "UTR_12DIGIT",
+          "value": "211318282243"
+        },
+        {
+          "lookalike_type": "HSN_SAC",
+          "value": "490110"
+        },
+        {
+          "lookalike_type": "PINCODE",
+          "value": "400001"
+        },
+        {
+          "lookalike_type": "INVOICE_NO",
+          "value": "INV-2026-0100"
+        }
+      ],
+      "expected_hidden_layers": [],
+      "sha256": "83453be49dae220f14d1888c50a3fcb2fc21ce83dec0cb39b0f811586265117b"
+    }
+  ]
+}

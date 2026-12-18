@@ -1,0 +1,49 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+5 0 obj
+<< /Length 795 >>
+stream
+BT
+/F2 14 Tf 1 0 0 1 50.00 790.00 Tm (SYNTHETIC e-KYC PACKET) Tj
+/F1 10 Tf 1 0 0 1 50.00 750.00 Tm (SYNTHETIC e-KYC VERIFICATION PACKET #0002) Tj
+/F1 10 Tf 1 0 0 1 50.00 724.00 Tm (Applicant Name: Kavya Demokumar) Tj
+/F1 10 Tf 1 0 0 1 50.00 698.00 Tm (e-Aadhaar Number: 3281 5724 4626) Tj
+/F1 10 Tf 1 0 0 1 50.00 672.00 Tm (Permanent Account Number \(PAN\): CYEPM9503L) Tj
+/F1 10 Tf 1 0 0 1 50.00 646.00 Tm (Registered Mobile: +91 90004 97624) Tj
+/F1 10 Tf 1 0 0 1 50.00 620.00 Tm (Email Address: kavya.demokumar.92@qa-fixture.example) Tj
+/F1 10 Tf 1 0 0 1 50.00 594.00 Tm (Residential City: New Delhi - 110001) Tj
+/F1 10 Tf 1 0 0 1 50.00 568.00 Tm (Bank IFSC: MOCK0696221  |  UPI Handle: kyc002@paytm) Tj
+/F1 10 Tf 1 0 0 1 50.00 542.00 Tm (Linked Test Card \(Luhn\): 4000 0088 5385 4185) Tj
+ET
+
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000000209 00000 n 
+0000000266 00000 n 
+0000001112 00000 n 
+trailer
+<< /Size 7 /Root 3 0 R /ID [<f49f52cc8d81641654c2c03bb1cb363a> <f49f52cc8d81641654c2c03bb1cb363a>] >>
+startxref
+1254
+%%EOF

@@ -1,0 +1,47 @@
+# CodeRabbit configuration — ClearGate Clean-Room Engineering Invariants
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: true
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "apps/api/**"
+      instructions: |
+        Enforce Two-Boundary Design:
+        - NEVER import C/C++ document parsers (pikepdf, pypdfium2, pdfplumber, PyMuPDF/fitz) or LiteLLM / llm-guard.
+        - Every tenant-scoped DB operation must use transaction-local `set_config('app.current_org_id', :org_id, true)` and respect `ENABLE + FORCE ROW LEVEL SECURITY` with `app_runtime` (`NOBYPASSRLS`).
+        - Zero raw PII in stdout logs, `detected_entities`, `document_processing_jobs`, or `audit_events`.
+        - Aadhaar values are forbidden in `pseudonym_mappings` and must be masked `XXXX XXXX 1234`.
+    - path: "services/worker/**"
+      instructions: |
+        Enforce Zero-Egress Worker & Forensic Redaction rules:
+        - HARD BLOCK on PyMuPDF (`fitz`), `LiteLLM`, `llm-guard`, and `.pkl`/`.pt` pickle weights (use SHA-pinned ONNX / safetensors only).
+        - NEVER draw black overlay boxes over live PDF text. Touched PDF pages MUST use 300-DPI bitmap raster burn-in (`pypdfium2` + `Pillow`), fresh `pikepdf.Pdf.new()` rebuild, full metadata/script strip, and fail-closed post-export verification (`DOC_REDACTION_VERIFICATION_FAILED`).
+        - DOCX MUST use `defusedxml` + `lxml` to accept `w:ins`, excise `w:del`/`w:delText`/`w:rsid*`, and strip `comments.xml`/`core.xml`/`custom.xml`/OLE.
+        - Zero DB, KMS, S3, or external AI API credentials may enter the sandboxed worker.
+    - path: "apps/web/**"
+      instructions: |
+        Enforce Static SPA & Strict CSP rules:
+        - Zero secrets in `VITE_*` environment variables.
+        - Strict Content-Security-Policy with zero `unsafe-eval`.
+        - Client-side Leak Inspector must remain 100% browser-local with zero uploads.
+    - path: "infra/**"
+      instructions: |
+        Enforce India Data Residency & Hardening:
+        - Cloud resources MUST target DigitalOcean Bangalore (`blr1`) and AWS Mumbai (`ap-south-1`) only.
+        - Worker sandboxes MUST enforce `--runtime=runsc`, `--network=none`, `--read-only`, `--cap-drop=ALL`, non-root UID `10001`, and RAM `tmpfs`.
+        - Zero hardcoded credentials or real PII in IaC or compose manifests.
+    - path: "contracts/**"
+      instructions: |
+        Contracts are owned by the Lead Orchestrator. Flag unapproved breaking schema or OpenAPI changes.
+
+chat:
+  auto_reply: true

@@ -1,0 +1,185 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-typecheck:
+    name: Lint & Typecheck (Python 3.12)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Install API & Worker dev dependencies into isolated venvs
+        run: |
+          uv venv /tmp/venv-api --python 3.12
+          uv pip install --python /tmp/venv-api/bin/python -e "./apps/api[dev]"
+          uv venv /tmp/venv-worker --python 3.12
+          uv pip install --python /tmp/venv-worker/bin/python -e "./services/worker[dev]"
+
+      - name: Ruff check & format check
+        run: |
+          /tmp/venv-api/bin/ruff check apps/api infra/scripts tests/api tests/security
+          /tmp/venv-worker/bin/ruff check services/worker scripts tests/worker tests/benchmarks
+
+      - name: Mypy typecheck (apps/api & services/worker)
+        run: |
+          MYPYPATH=apps/api /tmp/venv-api/bin/mypy apps/api/app
+          MYPYPATH=services/worker /tmp/venv-worker/bin/mypy services/worker/app services/worker/fetcher.py services/worker/sandbox_runner.py
+
+  security-and-license-gate:
+    name: Gitleaks, Pip-Audit & Forbidden-Package Gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Check repo manifests, ASTs & ML weights
+        run: python infra/scripts/check_licenses_and_forbidden.py
+
+      - name: Audit isolated API & Worker environments (pip-audit + license gate)
+        run: |
+          uv venv /tmp/audit-api --python 3.12
+          uv pip install --python /tmp/audit-api/bin/python -e "./apps/api" pip-audit pip-licenses
+          /tmp/audit-api/bin/python infra/scripts/check_licenses_and_forbidden.py --check-installed
+          /tmp/audit-api/bin/pip-licenses --fail-on="AGPL-3.0;GNU Affero General Public License v3 (AGPLv3)"
+          /tmp/audit-api/bin/pip-audit
+
+          uv venv /tmp/audit-worker --python 3.12
+          uv pip install --python /tmp/audit-worker/bin/python -e "./services/worker" pip-audit pip-licenses
+          /tmp/audit-worker/bin/python infra/scripts/check_licenses_and_forbidden.py --check-installed
+          /tmp/audit-worker/bin/pip-licenses --fail-on="AGPL-3.0;GNU Affero General Public License v3 (AGPLv3)"
+          /tmp/audit-worker/bin/pip-audit
+
+  test-python:
+    name: Pytest (API, Worker, Security, Infra)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: cleargate_test
+          POSTGRES_USER: app_migrator
+          POSTGRES_PASSWORD: ci_ephemeral_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Run Worker & Infra tests
+        run: |
+          uv venv /tmp/test-worker --python 3.12
+          uv pip install --python /tmp/test-worker/bin/python -e "./services/worker[dev]" pyyaml
+          PYTHONPATH=services/worker /tmp/test-worker/bin/pytest infra/scripts/test_infra_and_sandbox.py tests/worker
+
+      - name: Run API & Security tests
+        env:
+          DATABASE_URL: postgresql+psycopg://app_runtime:ci_runtime_pw@127.0.0.1:5432/cleargate_test
+          MIGRATOR_DATABASE_URL: postgresql+psycopg://app_migrator:ci_ephemeral_test_password@127.0.0.1:5432/cleargate_test
+          KMS_PROVIDER: local
+          JWT_SECRET_KEY: ci-ephemeral-jwt-secret-key-not-for-prod
+        run: |
+          uv venv /tmp/test-api --python 3.12
+          uv pip install --python /tmp/test-api/bin/python -e "./apps/api[dev]"
+          PYTHONPATH=apps/api /tmp/test-api/bin/pytest tests/api tests/security
+
+  test-web:
+    name: Web Studio (Typecheck, Lint, Vitest, Build & CSP)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run Vitest suite
+        run: npm run test
+
+      - name: Build production bundle & verify strict CSP
+        run: |
+          npm run build
+          if grep -qi "unsafe-eval" dist/index.html; then
+            echo "ERROR: unsafe-eval found in CSP" >&2
+            exit 1
+          fi
+
+  infra-validate:
+    name: Validate Compose & India-Resident Terraform
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml
+        run: docker compose -f docker-compose.yml config -q
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform fmt & validate (backend disabled)
+        working-directory: infra/terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
